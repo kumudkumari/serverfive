@@ -1,9 +1,9 @@
 import { Error, modelNames } from "mongoose";
-import { Product } from "../models/product.model.js";
+import { Photo } from "../models/product.model.js";
 
 import asyncHandler from "express-async-handler";
 import { asyncHandler1 } from "../utils/asyncHandler.js";
-console.log(typeof(`'Product',${Product}`));
+console.log(typeof(`'Product',${Photo}`));
 console.log(typeof('Product'));
  const toProduct = asyncHandler(async(req,res)=>{
     //ger user details  
@@ -23,9 +23,9 @@ const product = await Product.create({
 });
 const getProducts = asyncHandler1(async(req,res)=>{    
     try{
-    const products = await Product.find();
+    const photos = await Photo.find();
     console.log(products);
-    res.send(products);} 
+    res.send(photos);} 
     catch(error){
         console.log('error')
         res.send('error')

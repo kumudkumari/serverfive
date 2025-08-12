@@ -1,3 +1,9 @@
+
+import dotenv from "dotenv"
+
+dotenv.config({
+  path: './.env'
+})
 import express from "express"
 
 import bodyParser from "body-parser"
@@ -6,14 +12,12 @@ import cors from "cors"
 import cookieParser from "cookie-parser"
 
 import mongoose from "mongoose"
-import dotenv from "dotenv"
+//import dotenv from "dotenv"
 
 import connectDB from './db/db.js';
 
 connectDB();
-dotenv.config({
-  path: './.env'
-})
+
 const app = express()
 
 console.log(typeof(express));

@@ -1,7 +1,7 @@
 
 import asyncHandler from "express-async-handler";
 import {ApiError} from "../utils/ApiError.js"
-import {Product}  from "../models/product.model.js"
+import {Photo}  from "../models/product.model.js"
 import {uploadOnCloudinary} from "../utils/cloudinary.js"
 console.log("ok from multer route controller")
 const registerElectricProducts =asyncHandler(async(req,res)=>{
@@ -19,7 +19,7 @@ const registerElectricProducts =asyncHandler(async(req,res)=>{
  ){
 throw new ApiError(400, "description , name required")
  }
-  const existedProduct = await Product.findOne({
+  const existedProduct = await Photo.findOne({
 
      name }
  ) 
@@ -58,7 +58,7 @@ const avatar = await uploadOnCloudinary(avatarLocalPath)
 console.log("avatar1",avatar)
 
 //const imageProduct = await uploadOnCloudinary(productImageLocalPath)
-const product = await Product.create({
+const photo = await Photo.create({
    description,
      name,
       avatar: avatar.url,
@@ -66,7 +66,7 @@ const product = await Product.create({
       stock
 })
 
- res.send(product)
+ res.send(photo)
 })
 export {registerElectricProducts, }
 

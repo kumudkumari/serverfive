@@ -32,27 +32,16 @@ const productSchema = new mongoose.Schema({
             
     },
 
-    category: {
-        type: mongoose.Schema.Types.ObjectId ,
-        ref:"Category"
-            
-    },
-    owner:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"User"
-    }
-
-
 
 
 },
 {timestamps:true});
 
-const Product = mongoose.model('Product', productSchema);
+const Photo = mongoose.model('Photo', productSchema);
 
  //const user =  new User();
 /* user.name = 'seema1',
 user.email = 'kumud6669@gmail.com' 
 user.save(); */
-export  { Product };
+export  { Photo };
 

@@ -24,7 +24,9 @@ const UserSchema = new mongoose.Schema({
         
         require: true },   
         
-        
+     avatar: {
+        type: String,  //cloudinary url 
+    },   
 
     role: {
         type: String,
